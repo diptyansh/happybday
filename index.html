@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Birthday Surprise 🎉</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #333;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      z-index: 2;
+      position: relative;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff6ec7; }
+      to { text-shadow: 0 0 25px #ff1493, 0 0 35px #ff69b4; }
+    }
+    img {
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      z-index: 2;
+      position: relative;
+    }
+    .buttons {
+      margin-top: 20px;
+      z-index: 2;
+      position: relative;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 24px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ff7eb3;
+      color: white;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff4d94;
+      transform: scale(1.1);
+    }
+
+    /* Floating emojis */
+    .float {
+      position: absolute;
+      bottom: -50px;
+      font-size: 2em;
+      animation: floatUp 8s linear infinite;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Card */
+    .card {
+      display: none;
+      margin-top: 20px;
+      padding: 35px;
+      background: #fff0f6;
+      border: 3px solid #ff7eb3;
+      border-radius: 15px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+      font-size: 1.5em;
+      line-height: 1.6em;
+      animation: fadeIn 1s ease;
+      z-index: 2;
+      position: relative;
+    }
+    .balloons {
+      font-size: 2em;
+      margin: 10px 0;
+      animation: bounce 1.5s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .cake {
+      font-size: 3em;
+      animation: flicker 1s infinite alternate;
+    }
+    @keyframes flicker {
+      from { text-shadow: 0 0 5px orange; }
+      to { text-shadow: 0 0 20px yellow; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 20px; }
+      h1 { font-size: 5vw; }
+      button { font-size: 4vw; padding: 10px 18px; }
+      .card { font-size: 4vw; padding: 20px; width: 90vw; }
+      img { max-width: 90vw; }
+      .float { font-size: 6vw; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating emojis -->
+  <div class="float" style="left:10%;">🎈</div>
+  <div class="float" style="left:20%; animation-delay:2s;">❤️</div>
+  <div class="float" style="left:35%; animation-delay:4s;">🎂</div>
+  <div class="float" style="left:50%; animation-delay:1s;">🌸</div>
+  <div class="float" style="left:65%; animation-delay:3s;">🎁</div>
+  <div class="float" style="left:80%; animation-delay:5s;">🎉</div>
+
+  <div id="content">
+    <img src="images/mqfdo.jpg" alt="SpongeBob Birthday" />
+    <h1>It’s your birthday, isn’t it? 🎂</h1>
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <script>
+    let noCount = 0;
+
+    function attachButtonListeners() {
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      if (yesBtn) yesBtn.onclick = handleYes;
+      if (noBtn) noBtn.onclick = handleNo;
+    }
+
+    function resetContent(message, showButtons = true, fontSize = "2em") {
+      const content = document.getElementById('content');
+      content.innerHTML = `<h1 style="font-size:${fontSize}">${message}</h1>`;
+      if (showButtons) {
+        content.innerHTML += `
+          <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+          </div>`;
+      }
+      attachButtonListeners();
+    }
+
+    function handleYes() {
+      noCount = 0;
+      askName();
+      document.body.style.background = "linear-gradient(135deg, #a1c4fd, #c2e9fb)";
+    }
+
+    function handleNo() {
+      noCount++;
+      if (noCount === 1) {
+        resetContent("I know it's your birthday, don’t fool me! 😏");
+      } else {
+        let emojis = "🥺".repeat(noCount);
+        let fontSize = (2 + noCount * 0.5) + "em";
+        resetContent(emojis, true, fontSize);
+      }
+    }
+
+    function askName() {
+      const content = document.getElementById('content');
+      content.innerHTML = `
+        <h1>Enter your name 🎂</h1>
+        <input type="text" id="nameInput" placeholder="Your name" style="padding:10px; font-size:1em; border-radius:8px;">
+        <button id="submitBtn">Submit</button>
+      `;
+      document.getElementById('submitBtn').onclick = checkName;
+    }
+
+    function checkName() {
+      const name = document.getElementById('nameInput').value.trim().toLowerCase();
+      const content = document.getElementById('content');
+      if (name === "mansi") {
+        content.innerHTML = `
+          <div class="letter-container">
+            <div id="letter" style="width:340px; height:220px; cursor:pointer; position:relative; display:inline-block;">
+              <img src="images/l.jpg" alt="Envelope" style="width:100%; height:100%; border-radius:12px; object-fit:cover; box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+              <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:1.5em; font-weight:bold; color:#fff; text-shadow:0 0 10px #000;">
+                TAP TAP
+              </div>
+            </div>
+          </div>
+          <div class="card" id="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:20px;">
+              <div style="flex:1; min-width:250px;">
+                <h1>🎉 Happy Birthday Mansi! 🎂🎈</h1>
+                <p>You are amazing 🌟, kind 💖, and deserve all the happiness in the world ✨💐</p>
+                <p>May your day be filled with cake 🍰, laughter 😂, and surprises 🎁!</p>
+                <p>Lots of love ❤️, hugs 🤗, and blessings 🙏 always!</p>
+                <div class="cake">🎂🕯️🕯️🕯️</div>
+                <div class="balloons">🎉🎊🎈💐🎂🎁</div>
+              </div>
+              <div style="flex:1; min-width:200px; text-align:center;">
+                <img src="images/m.png" alt="Birthday Photo" style="max-width:100%; border-radius:15px; box-shadow:0 8px 25px rgba(0,0,0,0.25);">
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('letter').onclick = openLetter;
+      } else {
+        content.innerHTML = `
+          <img src="images/whoru.jpg" alt="Who are you?" style="max-width:300px;">
+          <h1>You are not the one I made this for! 😅</h1>
+          <button id="tryAgainBtn">Try Again</button>
+        `;
+        document.getElementById('tryAgainBtn').onclick = askName;
+      }
+    }
+
+    function openLetter() {
+      const card = document.getElementById("card");
+      setTimeout(() => {
+        card.style.display = "block";
+        document.body.style.overflow = "auto";
+        launchConfetti();
+      }, 500);
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 30; i++) {
+        let confetti = document.createElement("div");
+        confetti.innerHTML = "🎉";
+        confetti.style.position = "absolute";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = "-20px";
+        confetti.style.fontSize = "1.5em";
+        confetti.style.animation = `fall ${3 + Math.random()*2}s linear forwards`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    const style = document.createElement("style");
+    style.innerHTML = `@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }`;
+    document.head.appendChild(style);
+
+    attachButtonListeners();
+  </script>
+</body>
+</html>
+
